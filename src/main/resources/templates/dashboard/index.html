@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{fragments/layout}">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard</title>
+</head>
+<body>
+    <main layout:fragment="content" style="height: 100vh;">
+        <div>
+<div class="container my-4">
+    <divvvvv class="row g-4 text-center">
+
+        <div class="col-md-3 col-sm-6 ">
+        <div class="card shadow-sm border-0">
+            <div class="card-body">
+            <h5 class="card-title text-primary">Utilisateurs</h5>
+            <h2 class="fw-bold" th:text="${usersCount}">{{usersCount}}</h2>
+            <p class="text-muted mb-0">Total enregistrés</p>
+            </div>
+        </div>
+        </div>
+
+        <div class="col-md-3 col-sm-6">
+        <div class="card shadow-sm border-0">
+            <div class="card-body">
+            <h5 class="card-title text-success">Commandes</h5>
+            <h2 class="fw-bold" th:text="${ordersCount}">{{ordersCount}}</h2>
+            <p class="text-muted mb-0">Commandes totales</p>
+            </div>
+        </div>
+        </div>
+        <div class="col-md-3 col-sm-6">
+        <div class="card shadow-sm border-0">
+            <div class="card-body">
+            <h5 class="card-title text-danger">Produits</h5>
+            <h2 class="fw-bold" th:text="${productsCount}">{{productsCount}}</h2>
+            <p class="text-muted mb-0">Actifs sur le site</p>
+            </div>
+        </div>
+        </div>
+        <div class="col-md-3 col-sm-6">
+        <div class="card shadow-sm border-0">
+            <div class="card-body">
+            <h5 class="card-title text-warning">Chiffre d'Affaires</h5>
+            <h2 class="fw-bold" th:text="${revenue}">{{revenue}} MAD</h2>
+            <p class="text-muted mb-0">Ce mois</p>
+            </div>
+        </div>
+        </div>
+
+    </div>
+    <div class="container my-5  ">
+        <div class="container" >
+            <div class="row ">
+<div class="card-body col-9">
+  <h5 class="card-title mb-4 text-center">Commandes des 7 derniers jours</h5>
+  
+  <div class="d-flex align-items-end justify-content-between" style="height: 400px;">
+    <div th:each="day : ${ordersPerDay}" class="text-center">
+      <div class="bg-primary mx-auto" 
+           th:title="'commandes de jours : ' + ${#dates.format(day[0], 'yyyy-MM-dd')} + ' - Total commands :  ' + ${day[1]}"
+           th:style="'width:' + 250 + 'px;  height:' + ${day[1] * 12} + 'px; border-radius: 5px;'">
+      </div>
+      <small class="d-block mt-2" th:text="${#dates.format(day[0], 'EEE')}"></small>
+    </div>
+  </div>
+</div>
+
+
+              <div class="col-3 h-100">
+                <div class="table-responsive">
+                <table class="table table-hover align-middle mb-0">
+                    <thead class="table-light">
+                    <tr class="text-center">
+                        <th>Utilisateur</th>
+                        <th>Marque</th>
+                        <th>Produit</th>
+                        <th>Prix (MAD)</th>
+                        <th>Status</th>
+                    </tr>
+                    </thead>
+                    <tbody>
+                    <tr th:each="order : ${recentOrders}" class="text-center">
+                        <td th:text="${order.username}"></td>
+                        <td th:text="${order.product.brand}"></td>
+                        <td th:text="${order.product.model}"></td>
+                        <td>
+                        <span class="badge bg-success" th:text="${order.product.price}"></span>
+                        </td>
+                        <td>
+                            <span th:text="${order.status}" 
+                                th:classappend="${order.status == 'PENDING'} ? 'badge bg-warning' : 
+                                                (order.status == 'COMPLETED' ? 'badge bg-success' : 'badge bg-secondary')">
+                            </span>
+                        </td>
+
+
+                    </tr>
+                    </tbody>
+                </table>
+                </div>
+              </div>
+            </div>
+
+        </div>
+    </div>
+
+</div>
+
+        </div>
+
+    </main>
+</body>
+</html>

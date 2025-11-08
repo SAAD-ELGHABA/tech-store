@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title th:text="${user.id == null ? 'Nouvel utilisateur' : 'Modifier utilisateur'}">Formulaire utilisateur</title>
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.3.1/css/bootstrap.min.css">
+</head>
+<body>
+<div class="container mt-4">
+    <h2 th:text="${user.id == null ? 'Créer un utilisateur' : 'Modifier l utilisateur'}">Formulaire</h2>
+
+    <form th:object="${user}"
+          th:action="${user.id == null ? @{/user} : @{/user/update/{id}(id=${user.id})}}"
+          method="post">
+
+        <input type="hidden" th:field="*{id}" />
+
+        <div class="form-group">
+            <label>Identifiant</label>
+            <input type="text" th:field="*{username}" class="form-control" required>
+            <div th:if="${#fields.hasErrors('username')}" th:errors="*{username}" class="text-danger"></div>
+        </div>
+
+        <div class="form-group">
+            <label>Email</label>
+            <input type="email" th:field="*{email}" class="form-control" required>
+            <div th:if="${#fields.hasErrors('email')}" th:errors="*{email}" class="text-danger"></div>
+        </div>
+
+        <!-- Mot de passe : obligatoire à la création, optionnel à la modification -->
+        <div class="form-group">
+            <label>Mot de passe
+                <small th:if="${user.id != null}">(laisser vide pour ne pas modifier)</small>
+            </label>
+            <input type="password" th:field="*{password}" class="form-control"
+                   th:required="${user.id == null}">
+            <div th:if="${#fields.hasErrors('password')}" th:errors="*{password}" class="text-danger"></div>
+        </div>
+
+        <!-- Rôles -->
+        <div class="form-group">
+            <label>Rôles</label>
+            <div th:each="role : ${roles}" class="form-check">
+                <input type="checkbox" class="form-check-input"
+                       name="roles"
+                       th:value="${role}"
+                       th:checked="${user.roles != null && user.roles.contains(role)}"/>
+                <label class="form-check-label" th:text="${role}"></label>
+            </div>
+        </div>
+
+        <button type="submit" class="btn btn-primary">Enregistrer</button>
+        <a href="/user" class="btn btn-secondary">Annuler</a>
+    </form>
+</div>
+</body>
+</html>

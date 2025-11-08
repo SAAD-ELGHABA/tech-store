@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Inscription</title>
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.3.1/css/bootstrap.min.css">
+</head>
+<body>
+<div class="container mt-5">
+    <h2>Inscription</h2>
+
+    <form th:action="@{/register}" th:object="${user}" method="post">
+        <div class="form-group">
+            <label>Identifiant</label>
+            <input type="text" th:field="*{username}" class="form-control" placeholder="ex: jdupont">
+            <div th:if="${#fields.hasErrors('username')}" th:errors="*{username}" class="text-danger"></div>
+            <div th:if="${usernameExists}" class="text-danger">Cet identifiant est déjà utilisé.</div>
+        </div>
+
+        <div class="form-group">
+            <label>Email</label>
+            <input type="email" th:field="*{email}" class="form-control" placeholder="ex: jdupont@example.com">
+            <div th:if="${#fields.hasErrors('email')}" th:errors="*{email}" class="text-danger"></div>
+            <div th:if="${emailExists}" class="text-danger">Cet email est déjà utilisé.</div>
+        </div>
+
+        <div class="form-group">
+            <label>Mot de passe</label>
+            <input type="password" th:field="*{password}" class="form-control" placeholder="Au moins 6 caractères">
+            <div th:if="${#fields.hasErrors('password')}" th:errors="*{password}" class="text-danger"></div>
+        </div>
+
+        <button type="submit" class="btn btn-primary">S'inscrire</button>
+        <a href="/login" class="btn btn-secondary">Annuler</a>
+    </form>
+</div>
+</body>
+</html>

@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{fragments/layout}">
+<head>
+    <title>Confirmation de commande</title>
+    <th:block th:fragment="pageCss">
+        <style>
+            .receipt { max-width: 600px; margin: 2rem auto; padding: 1.5rem; border: 1px dashed #ccc; }
+            .receipt h2 { text-align: center; margin-bottom: 1.5rem; }
+        </style>
+    </th:block>
+</head>
+<body>
+<main layout:fragment="content">
+    <div class="receipt">
+        <h2>Bon de commande</h2>
+        <p><strong>Commande #</strong> <span th:text="${order.id}"></span></p>
+        <p><strong>Date :</strong> <span th:text="${#temporals.format(order.orderDate, 'dd/MM/yyyy HH:mm')}"></span></p>
+        <p><strong>Produit :</strong> <span th:text="${order.product.brand + ' ' + order.product.model}"></span></p>
+        <p><strong>Type :</strong> <span th:text="${order.product.productType}"></span></p>
+        <p><strong>Prix :</strong> <span th:text="${order.product.price}"></span> €</p>
+        <p><strong>Statut :</strong> <span th:text="${order.status.label}"></span></p>
+
+        <div class="mt-4 text-center">
+            <button onclick="window.print()" class="btn btn-primary me-2">Imprimer</button>
+
+            <a th:href="@{/orders/{id}/pdf(id=${order.id})}"
+            class="btn btn-danger">
+                <i class="bi bi-file-earmark-pdf"></i> Télécharger PDF
+            </a>
+
+            <a href="/" class="btn btn-secondary ms-2">Retour à l'accueil</a>
+        </div>
+
+    </div>
+</main>
+</body>
+</html>
+
+<th:block th:fragment="pageJs">
+    
+</th:block>

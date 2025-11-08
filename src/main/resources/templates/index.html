@@ -1,0 +1,151 @@
+
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{fragments/layout}">
+
+<head>
+    <title>Accueil</title>
+    <th:block th:fragment="pageCss">
+        <style>
+            .table-striped tbody tr:hover {
+                background-color: #f1f1f1;
+            }
+            .img-thumbnail {
+                object-fit: cover;
+            }
+        </style>
+    </th:block>
+</head>
+
+<body>
+<main layout:fragment="content">
+    <h1>Liste des produits</h1>
+    <a href="/product/new" class="btn btn-primary my-3">Ajouter un produit</a>
+
+    <form th:action="@{/}" method="get" class="row g-2 mb-4">
+
+        <div class="col-md-3">
+            <input type="text" name="keyword" class="form-control"
+                placeholder="Marque ou modèle..."
+                th:value="${keyword}">
+        </div>
+
+        <div class="col-md-3">
+            <select name="productType" class="form-select">
+                <option value="">Tous les types</option>
+                <option th:each="type : ${types}"
+                        th:value="${type}"
+                        th:text="${type}"
+                        th:selected="${type == selectedType}">
+                </option>
+            </select>
+        </div>
+
+        <div class="col-md-2">
+            <input type="number" name="minPrice" class="form-control"
+                placeholder="Prix min"
+                step="0.01"
+                th:value="${minPrice}">
+        </div>
+
+        <div class="col-md-2">
+            <input type="number" name="maxPrice" class="form-control"
+                placeholder="Prix max"
+                step="0.01"
+                th:value="${maxPrice}">
+        </div>
+
+        <div class="col-md-2">
+            <button type="submit" class="btn btn-primary w-100">Filtrer</button>
+        </div>
+
+    </form>
+    <div class="d-flex gap-4">
+        <div sec:authorize="hasRole('ADMIN')" class="mb-3">
+            <a th:href="@{/export/pdf(keyword=${keyword}, productType=${selectedType})}" 
+            class="btn btn-danger btn-sm">
+                <i class="bi bi-file-earmark-pdf"></i> Exporter PDF
+            </a>
+        </div>
+        <div sec:authorize="hasRole('ADMIN')" class="mb-3">
+            <a th:href="@{/export/excel(keyword=${keyword}, productType=${selectedType})}" 
+            class="btn btn-success btn-sm">
+                <i class="bi bi-file-earmark-excel"></i> Exporter Excel
+            </a>
+        </div>
+
+    </div>
+
+
+    <table class="table table-striped">
+        <thead>
+        <tr>
+            <th>ID</th>
+            <th>Image</th>
+            <th>Type</th>
+            <th>Marque</th>
+            <th>Modèle</th>
+            <th>Prix</th>
+            <th>Année</th>
+            <th>Actions</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr th:each="product : ${products}">
+            <td th:text="${product.id}"></td>
+            <td>
+                <img th:if="${product.photo != null}" 
+                    th:src="@{'/images/products/' + ${product.photo}}" 
+                    alt="Photo" 
+                    style="max-height: 50px; max-width: 50px;"
+                    class="img-thumbnail">
+                <span th:unless="${product.photo != null}" class="text-muted">
+      <img th:src="@{/images/logo.svg}" alt="Logo" width="40" height="40" class="me-2 rounded">
+                    
+                </span>
+            </td>
+            <td th:text="${product.productType}"></td>
+            <td th:text="${product.brand}"></td>
+            <td th:text="${product.model}"></td>
+            <td th:text="${product.price}"></td>
+            <td th:text="${product.year}"></td>
+            <td>
+                <a th:href="@{/product/edit/{id}(id=${product.id})}" class="btn btn-sm btn-primary">Modifier</a>
+                
+                <form th:action="@{/order}" method="post" style="display:inline;">
+                    <input type="hidden" name="productId" th:value="${product.id}" />
+                    <button type="submit" class="btn btn-success btn-sm">Commander</button>
+                </form>
+
+            </td>
+        </tr>
+        </tbody>
+
+
+    </table>
+            <nav th:if="${totalPages > 1}" aria-label="Pagination">
+            <ul class="pagination justify-content-center">
+                <li class="page-item" th:classappend="${currentPage == 0} ? 'disabled'">
+                    <a class="page-link" th:href="@{/(page=${currentPage - 1} , keyword=${keyword}, productType=${selectedType}, minPrice=${minPrice}, maxPrice=${maxPrice})}">Précédent</a>
+                </li>
+
+                <li class="page-item" 
+                    th:each="i : ${#numbers.sequence(0, totalPages - 1)}"
+                    th:classappend="${i == currentPage} ? 'active'">
+                    <a class="page-link" th:href="@{/(page=${i}, keyword=${keyword}, productType=${selectedType}, minPrice=${minPrice}, maxPrice=${maxPrice})}" th:text="${i + 1}"></a>
+                </li>
+
+                <li class="page-item" th:classappend="${currentPage == totalPages - 1} ? 'disabled'">
+                    <a class="page-link" th:href="@{/(page=${currentPage + 1} , keyword=${keyword}, productType=${selectedType}, minPrice=${minPrice}, maxPrice=${maxPrice})}">Suivant</a>
+                </li>
+            </ul>
+        </nav>
+</main>
+<th:block th:fragment="pageJs">
+    <script>
+        console.log("Page liste des produits chargée");
+    </script>
+</th:block>
+</body>
+</html>

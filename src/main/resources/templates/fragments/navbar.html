@@ -1,0 +1,22 @@
+<nav th:fragment="navbar" class="navbar navbar-expand-lg navbar-dark bg-primary">
+    <div class="container">
+    <a class="navbar-brand d-flex align-items-center" href="/">
+      <img th:src="@{/images/logo.svg}" alt="Logo" width="40" height="40" class="me-2 rounded">
+      <span class="fw-bold">POS System</span>
+    </a>
+        <div class="navbar-nav">
+            <a class="nav-link" href="/">Accueil</a>
+            <a class="nav-link" href="/product/new">Ajouter un produit</a>
+            <a sec:authorize="hasRole('ADMIN')" 
+                href="/user" class="nav-link">Gérer les utilisateurs</a>
+            <a sec:authorize="hasRole('ADMIN')" 
+                href="/dashboard/admin" class="nav-link">Tablea de bord</a>
+            <a class="nav-link" href="/my-orders">Mes commandes</a>
+        </div>
+        <div class="navbar-nav ms-auto">
+            <a class="nav-link" href="/login?logout">Déconnexion</a>
+        </div>
+    </div>
+</nav>
+
+

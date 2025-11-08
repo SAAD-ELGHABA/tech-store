@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{fragments/layout}">
+<head>
+    <title>Gestion des commandes</title>
+
+<th:block th:fragment="pageCss">
+
+</th:block>
+
+</head>
+<body>
+<main th:fragment="content">
+    <h1>Liste des commandes</h1>
+
+    <table class="table table-striped">
+        <thead>
+        <tr>
+            <th>ID</th>
+            <th>Produit</th>
+            <th>Date</th>
+            <th>Statut</th>
+            <th>Actions</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr th:each="order : ${orders}">
+            <td th:text="${order.id}"></td>
+            <td th:text="${order.product.brand + ' ' + order.product.model}"></td>
+            <td th:text="${#temporals.format(order.orderDate, 'dd/MM/yyyy HH:mm')}"></td>
+            <td th:text="${order.status.label}"></td>
+            <td>
+                <form th:action="@{/admin/orders/{id}/status(id=${order.id})}" method="post">
+                    <select name="status" class="form-select form-select-sm d-inline" style="width:auto;">
+                        <option th:each="s : ${statuses}"
+                                th:value="${s}"
+                                th:text="${s.label}"
+                                th:selected="${s == order.status}">
+                        </option>
+                    </select>
+                    <button type="submit" class="btn btn-sm btn-outline-primary">Mettre à jour</button>
+                </form>
+            </td>
+        </tr>
+        </tbody>
+    </table>
+</main>
+
+<th:block th:fragment="pageJs">
+    <script>
+        console.log("Page liste des produits chargée");
+    </script>
+</th:block>
+
+</body>
+</html>

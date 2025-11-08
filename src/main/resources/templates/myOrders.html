@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{fragments/layout}">
+<head>
+    <title>Mes commandes</title>
+</head>
+<body>
+    <main layout:fragment="content">
+        <h1>Mes commandes</h1>
+
+        <div th:if="${#lists.isEmpty(orders)}" class="alert alert-info">
+            Vous n'avez passé aucune commande pour le moment.
+        </div>
+
+        <table th:unless="${#lists.isEmpty(orders)}" class="table table-striped">
+            <thead>
+            <tr>
+                <th>ID</th>
+                <th>Produit</th>
+                <th>Date</th>
+                <th>Statut</th>
+                <th>Actions</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr th:each="order : ${orders}">
+                <td th:text="${order.id}"></td>
+                <td th:text="${order.product.brand + ' ' + order.product.model}"></td>
+                <td th:text="${#temporals.format(order.orderDate, 'dd/MM/yyyy HH:mm')}"></td>
+                <td th:text="${order.status.label}"></td>
+                <td>
+                    <a th:href="@{/orders/confirmation/{id}(id=${order.id})}"
+                       class="btn btn-sm btn-outline-primary">Voir</a>
+                    <a th:href="@{/orders/{id}/pdf(id=${order.id})}"
+                       class="btn btn-sm btn-outline-danger">PDF</a>
+                </td>
+            </tr>
+            </tbody>
+        </table>
+
+        <a href="/" class="btn btn-secondary mt-3">← Retour à l'accueil</a>
+    </main>
+</body>
+</html>
